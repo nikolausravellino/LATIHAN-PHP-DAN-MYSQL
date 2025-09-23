@@ -1,0 +1,72 @@
+--
+-- Database: `msb_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Struktur tabel untuk `contacts`
+--
+
+CREATE TABLE `contacts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `full_name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `phone_number` varchar(50) DEFAULT NULL,
+  `message` text NOT NULL,
+  `submission_date` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur tabel untuk `projects`
+--
+
+CREATE TABLE `projects` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `description` text NOT NULL,
+  `image_url` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Memasukkan data ke tabel `projects`
+--
+
+INSERT INTO `projects` (`id`, `title`, `description`, `image_url`) VALUES
+(1, 'Disc Screener Machine', 'Memisahkan dan menyortir material berdasarkan ukuran atau bentuknya dalam pengelolaan sampah.', 'img/discscreener.png.jpg'),
+(2, 'Press Machine', 'Mesin pengepress sampah plastik guna mendukung dari pengelolaan sampah.', 'img/pavingpress.jpg'),
+(3, 'Turbo Separator Machine', 'Mesin pemilah otomatis dengan putaran kipas dengan daya tinggi.', 'img/turbosparator.jpg'),
+(4, 'Woodchipper Machine', 'Mesin pencacah kayu dilengkapi dengan pisau tajam sehingga hasil proses pencacahan bisa maksimal.', 'img/woodchiper.jpg'),
+(5, 'Conveyor Feeder', 'Menyalurkan material sampah dari satu titik ke titik berikutnya secara otomatis dan teratur.', 'img/Conveyor Feeder.jpg'),
+(6, 'Wet Scrubber', 'Mengendalikan pencemaran udara dengan menyaring gas buang dan debu dari proses pengolahan sampah.', 'img/Wet Scrubber.jpg'),
+(7, 'Magnetic Separator', 'Alat ini digunakan untuk memisahkan material logam dengan memakai magnet untuk menghindari sampah logam yang tercampur.', 'img/Magnetic Sparator.jpg'),
+(8, 'Bag Opener', 'Mesin ini digunakan untuk membuka sampah plastik yang tercampur atau kondisi didalam kantong plastik guna memudahkan untuk proses penyortiran.', 'img/Bag Opener.jpg'),
+(9, 'Screw Mixing', 'Memudahkan proses pencampuran organik dengan anorganik tertentu dalam proses pengolahan kompos atau RDF (Refuse Derived Fuel), screw mixer dipakai untuk mencampur sampah organik dengan bahan tambahan seperti serbuk kayu.', 'img/Screw Mixing.jpg');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur tabel untuk `waste_data`
+--
+
+CREATE TABLE `waste_data` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `year` int(4) NOT NULL,
+  `tons_produced` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Memasukkan data ke tabel `waste_data`
+--
+
+INSERT INTO `waste_data` (`id`, `year`, `tons_produced`) VALUES
+(1, 2020, 20110.50),
+(2, 2021, 21500.20),
+(3, 2022, 23050.80),
+(4, 2023, 24100.10),
+(5, 2024, 25500.70);
